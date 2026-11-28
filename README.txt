@@ -1,7 +1,4 @@
-PROYECTO GESTION GASOLINERA
-
-Este es nuestro proyecto de Programación 2, hecho en Java con Swing y NetBeans.
-Lo vamos avanzando por partes.
+PROYECTO PROGRAMACION 2 GESTION GASOLINERA
 
 Lo que corregimos
 - Arreglamos el inicio: antes ejecutábamos el proyecto y no se abría el menú.
