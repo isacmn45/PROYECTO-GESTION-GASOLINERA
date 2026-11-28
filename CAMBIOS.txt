@@ -1,0 +1,55 @@
+AVANCE PARCIAL DEL PROYECTO GASOLINERA
+
+Abrir en NetBeans
+1. Extraer este ZIP en una carpeta nueva.
+2. En NetBeans, usar Archivo > Abrir proyecto y elegir Gasolinera.
+3. Usar JDK 26 o posterior, según la configuración existente del proyecto.
+4. Limpiar y construir el proyecto; después ejecutarlo.
+   La clase principal sigue siendo gasolinera.Gasolinera y ahora abre el menú.
+
+Correcciones
+- La opción Superior ahora construye un objeto Superior.
+- Las cantidades y precios utilizan galones de forma consistente.
+- Los campos obligatorios y valores numéricos se validan.
+- Se admiten decimales con punto o coma, sin separadores de miles.
+- Se rechazan precios o ventas de cero o negativos, NaN e infinito.
+- Los tanques requieren capacidad positiva y disponible entre cero y capacidad.
+- Los errores de entrada se muestran mediante un mensaje.
+- El importe calculado se muestra con dos decimales.
+- Los formularios .form se mantienen sincronizados con sus clases Java.
+
+Avance pequeño: registro de tanques en memoria
+- SistemaGasolinera mantiene una lista de tanques y evita códigos duplicados.
+- Las ventanas reciben la misma instancia del sistema para conservar esa lista.
+- Guardar muestra todos los tanques registrados.
+- Limpiar borra los campos de entrada y conserva los tanques.
+- Los tanques permanecen al regresar al menú, incluso pasando por Ventas o Reportes.
+- Los datos se pierden al cerrar el programa: todavía no hay archivos ni base de datos.
+
+Clases nuevas
+- Validaciones: reúne las comprobaciones usadas en los modelos y formularios.
+- SistemaGasolinera: conserva y consulta los tanques durante la sesión.
+
+Prueba manual sugerida
+1. En Tanques, registrar T1 con capacidad 100 y disponible 50.
+2. Regresar al menú, entrar a Ventas, volver y entrar otra vez a Tanques.
+   T1 debe seguir apareciendo.
+3. Intentar guardar t1 otra vez: debe aparecer el mensaje de código duplicado.
+4. Intentar guardar un tanque con capacidad 100 y disponible 150: debe rechazarse.
+5. En Ventas, seleccionar Superior, código S, nombre Superior,
+   precio 100,25 y cantidad 2: el total debe ser L. 200.50.
+6. Probar campos vacíos, texto y cantidades negativas: deben aparecer mensajes.
+
+Verificación realizada
+- Las 12 clases compilan con javac --release 26.
+- Pasaron 56 comprobaciones automáticas de cálculos, validaciones y registro.
+- Se verificaron los XML .form, sus etiquetas y las referencias de navegación.
+- No se ejecutó una prueba visual de las ventanas en este entorno.
+
+Pendiente para próximas etapas
+- Registrar un historial de ventas y relacionar tanques con combustibles.
+- Descontar existencias al confirmar ventas y controlar stock insuficiente.
+- Generar reportes a partir de datos reales; el reporte actual sigue siendo fijo.
+- Guardar y recuperar datos al cerrar y abrir el programa.
+
+Este avance conserva la estructura de Swing y NetBeans del proyecto original.
