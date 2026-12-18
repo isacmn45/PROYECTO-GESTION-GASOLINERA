@@ -10,6 +10,10 @@ final class Validaciones {
         if (texto == null || texto.trim().isEmpty()) {
             throw new IllegalArgumentException(campo + " es obligatorio.");
         }
+        // El punto y coma separa los datos en los archivos, por eso no lo permito.
+        if (texto.contains(";")) {
+            throw new IllegalArgumentException(campo + " no puede contener punto y coma (;).");
+        }
         return texto.trim();
     }
 
